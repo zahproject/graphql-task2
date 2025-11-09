@@ -1,0 +1,52 @@
+type Student {
+  id: ID!
+  name: String!
+  email: String!
+}
+
+type Course {
+  id: ID!
+  title: String!
+  description: String!
+}
+
+
+type Enrollment {
+  id: ID!
+  student: Student!
+  course: Course!
+}
+
+type Query {
+  students: [Student]
+  student(id: ID!): Student
+  courses: [Course]
+  course(id: ID!): Course
+  enrollments: [Enrollment]
+  enrollment(id: ID!): Enrollment
+  hello:String
+}
+
+type User {
+  id: ID!
+  email: String!
+}
+
+type AuthPayload {
+  token: String!
+  user: User!
+}
+
+type Mutation {
+   addStudent(name: String!, email: String!): Student
+  updateStudent(id: ID!, name: String, email: String): Student
+  deleteStudent(id: ID!): Student
+   addCourse(title: String!, description: String!): Course
+  updateCourse(id: ID!, title: String, description: String): Course
+  deleteCourse(id: ID!): Course
+  enrollStudent(studentId: ID!, courseId: ID!): Enrollment
+  unenrollStudent(studentId: ID!, courseId: ID!): Enrollment
+    signup(email: String!, password: String!): AuthPayload!
+  login(email: String!, password: String!): AuthPayload!
+}
+
